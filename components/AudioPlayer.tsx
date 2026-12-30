@@ -73,7 +73,8 @@ export function AudioPlayer({tracks}: {tracks: Track[]}) {
   const togglePlay = useCallback(() => {
     const a = audioRef.current
     if (!a || !tracks[idx].src) return
-    isPlaying ? a.pause() : a.play().catch(() => setIsPlaying(false))
+    if (isPlaying) a.pause()
+    else a.play().catch(() => setIsPlaying(false))
   }, [isPlaying, idx, tracks])
 
   const seek = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
